@@ -18,9 +18,7 @@ const { block, editable } = Astro.props
 
 <article {...editable}>
   <div>
-    <h1>
-      {block.title}
-    </h1>
+    <h1>{block.title}</h1>
     <span class="publish-time">{block.date}</span>
     <StoryblokRichText document={block.content} />
   </div>

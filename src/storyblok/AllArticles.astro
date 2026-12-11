@@ -21,23 +21,19 @@ const articles = (data as { stories?: any[] })?.stories ?? []
 ---
 
 <section {...editable}>
-  <h2>
-    {block.title}
-  </h2>
+  <h2>{block.title}</h2>
   <ul>
-    {
-      articles.map((article) => {
-        return (
-          <li>
-            <PostItem
-              title={article.content.title}
-              href={`/articles/${article.slug}`}
-              date={article.content.date}
-            />
-          </li>
-        )
-      })
-    }
+    {articles.map((article) => {
+      return (
+        <li>
+          <PostItem
+            title={article.content.title}
+            href={`/articles/${article.slug}`}
+            date={article.content.date}
+          />
+        </li>
+      )
+    })}
   </ul>
 </section>
 

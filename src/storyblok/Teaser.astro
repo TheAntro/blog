@@ -12,8 +12,6 @@ const { block, editable } = Astro.props
 ---
 
 <div {...editable}>
-  <h1>
-    {block.headline}
-  </h1>
+  <h1>{block.headline}</h1>
   <StoryblokRichText document={block.insert} />
 </div>

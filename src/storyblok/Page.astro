@@ -13,5 +13,7 @@ const { block, editable } = Astro.props
 ---
 
 <main {...editable}>
-  {block.body?.map((child) => <StoryblokBlock block={child} />)}
+  {block.body?.map((child) => (
+    <StoryblokBlock block={child} />
+  ))}
 </main>
