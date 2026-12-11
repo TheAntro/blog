@@ -47,11 +47,28 @@ const articles = stories
 </section>
 
 <style>
+  h2 {
+    margin: 0 0 1.5rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
   ul {
     list-style: none;
     padding: unset;
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 1.5rem;
+  }
+
+  /* Subtle structured disruption: alternate cards sit slightly off-grid. */
+  li:nth-child(even) {
+    transform: translate(0.4rem, 0);
+  }
+
+  li:nth-child(3n) {
+    transform: translate(-0.25rem, 0);
   }
 </style>
