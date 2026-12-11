@@ -1,14 +1,47 @@
 :root {
-  --bg-color: rgb(15, 15, 15);
-  --bg-color-light: rgb(35, 45, 63);
-  --primary: rgb(0, 91, 65);
-  --secondary: rgb(134, 163, 151);
-  --accent: rgb(252, 212, 87);
-  --accent-darker: color-mix(in srgb, var(--accent), #000 25%);
-  --white: rgb(255, 255, 255);
-  --gray: color-mix(in srgb, var(--white), #000 25%);
+  /* Palette */
+  --green: rgb(0, 91, 65);
+  /* Accent green for dark mode structure (borders/shadows need 3:1+ on near-black) */
+  --green-bright: rgb(0, 150, 107);
+  /* Canonical neubrutalist soft green (neubrutalism.com palette), used as a highlight */
+  --soft-green: #88d498;
+  --cream: #f7f1e3;
+  --off-white: #fffdf5;
+  --sky: #74b9ff;
+
+  /* Semantic tokens (light default) */
+  --bg-color: var(--cream);
+  --card-color: var(--off-white);
+  --text-color: #000;
+  --muted-text: var(--green);
+  --link-color: var(--green);
+  --border-color: var(--green);
+  --border: 3px solid var(--border-color);
+  --shadow-sm: 3px 3px 0 0 var(--border-color);
+  --shadow: 5px 5px 0 0 var(--border-color);
+  --shadow-hover: 7px 7px 0 0 var(--border-color);
+  --slab-bg: var(--green);
+  --slab-text: var(--off-white);
+  --slab-shadow: var(--soft-green);
+
   --max-width: 44rem;
   --state-transition: 50ms ease-in;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg-color: rgb(15, 15, 15);
+    /* Flat single fill: cards share the page bg, the hard border is the signifier */
+    --card-color: var(--bg-color);
+    --text-color: #f3f3f6;
+    --muted-text: var(--text-color);
+    --link-color: var(--green-bright);
+    --border-color: var(--green-bright);
+    --slab-bg: var(--green-bright);
+    --slab-text: #000;
+    --slab-shadow: #f3f3f6;
+  }
 }
 
 *,
@@ -19,17 +52,26 @@
 
 body {
   background-color: var(--bg-color);
-  color: var(--white);
+  color: var(--text-color);
   font-family: 'Outfit Variable', sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.5;
   margin: 0;
 }
 
 a {
-  color: var(--accent);
+  color: var(--link-color);
   text-underline-offset: 2px;
-  &:visited {
-    color: var(--accent-darker);
-  }
+}
+
+a:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 3px;
+}
+
+::selection {
+  background-color: var(--green);
+  color: var(--off-white);
 }
 
 p {
@@ -38,4 +80,23 @@ p {
 
 pre {
   white-space: pre-wrap;
+}
+
+/* Oversized uppercase headline with an inverted "slab" behind the text. */
+.hero-title {
+  font-size: clamp(2.25rem, 7vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  filter: drop-shadow(5px 5px 0 var(--slab-shadow));
+}
+
+.slab {
+  background: var(--slab-bg);
+  color: var(--slab-text);
+  padding: 0.05em 0.35em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }

@@ -12,6 +12,13 @@ const { block, editable } = Astro.props
 ---
 
 <div {...editable}>
-  <h1>{block.headline}</h1>
+  <h1 class="hero-title">
+    <span class="slab">{block.headline}</span>
+  </h1>
   <StoryblokRichText document={block.insert} />
 </div>
+<style>
+  h1 {
+    margin: 0 0 2.5rem;
+  }
+</style>
