@@ -12,8 +12,8 @@ type Props = StoryblokBlockComponentProps<Page>
 const { block, editable } = Astro.props
 ---
 
-<main {...editable}>
+<div {...editable}>
   {block.body?.map((child) => (
     <StoryblokBlock block={child} />
   ))}
-</main>
+</div>

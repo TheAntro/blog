@@ -4,24 +4,33 @@ import PostItem from '@/components/PostItem.astro'
 import { apiClient } from '../storyblok'
 
 interface AllArticles {
-  title: string
+  headline: string
 }
 type Props = StoryblokBlockComponentProps<AllArticles>
 const { block, editable } = Astro.props
 
-const { data } = await apiClient.stories.list({
+const stories: { slug: string; content: { title: string; date: string } }[] = []
+for await (const page of apiClient.stories.pages({
   query: {
     version: import.meta.env.DEV ? 'draft' : 'published',
     starts_with: 'articles/',
-    is_startpage: false
+    is_startpage: false,
+    per_page: 100
   }
-})
+})) {
+  if (page.error) {
+    throw new Error(
+      `Storyblok stories pagination failed: ${page.error.message}`
+    )
+  }
+  stories.push(...page.data.stories)
+}
 
-const articles = (data as { stories?: any[] })?.stories ?? []
+const articles = stories
 ---
 
 <section {...editable}>
-  <h2>{block.title}</h2>
+  {block.headline && <h2>{block.headline}</h2>}
   <ul>
     {articles.map((article) => {
       return (
