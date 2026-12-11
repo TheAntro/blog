@@ -1,38 +1,48 @@
 ---
+import type { StoryblokBlockComponentProps } from '@storyblok/astro'
 import PostItem from '@/components/PostItem.astro'
-import { storyblokEditable, useStoryblokApi } from '@storyblok/astro'
+import { apiClient } from '../storyblok'
 
-const { blok } = Astro.props
+interface AllArticles {
+  headline: string
+}
+type Props = StoryblokBlockComponentProps<AllArticles>
+const { block, editable } = Astro.props
 
-const storyblokApi = useStoryblokApi()
-const { data } = await storyblokApi.get(`cdn/stories`, {
-  version: import.meta.env.DEV ? 'draft' : 'published',
-  starts_with: 'articles/',
-  is_startpage: false
-})
+const stories: { slug: string; content: { title: string; date: string } }[] = []
+for await (const page of apiClient.stories.pages({
+  query: {
+    version: import.meta.env.DEV ? 'draft' : 'published',
+    starts_with: 'articles/',
+    is_startpage: false,
+    per_page: 100
+  }
+})) {
+  if (page.error) {
+    throw new Error(
+      `Storyblok stories pagination failed: ${page.error.message}`
+    )
+  }
+  stories.push(...page.data.stories)
+}
 
-const articles = data.stories
+const articles = stories
 ---
 
-<section {...storyblokEditable(blok)}>
-  <h2>
-    {blok.title}
-  </h2>
+<section {...editable}>
+  {block.headline && <h2>{block.headline}</h2>}
   <ul>
-    {
-      articles?.length &&
-        articles.map((article: any) => {
-          return (
-            <li>
-              <PostItem
-                title={article.content.title}
-                href={`/articles/${article.slug}`}
-                date={article.content.date}
-              />
-            </li>
-          )
-        })
-    }
+    {articles.map((article) => {
+      return (
+        <li>
+          <PostItem
+            title={article.content.title}
+            href={`/articles/${article.slug}`}
+            date={article.content.date}
+          />
+        </li>
+      )
+    })}
   </ul>
 </section>
 

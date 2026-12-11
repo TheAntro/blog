@@ -1,19 +1,19 @@
 ---
-import { storyblokEditable, type SbBlokData } from '@storyblok/astro'
-import StoryblokComponent from '@storyblok/astro/StoryblokComponent.astro'
+import type {
+  StoryblokBlockComponentProps,
+  StoryblokBlockData
+} from '@storyblok/astro'
+import { StoryblokBlock } from '../storyblok'
+
 interface Page {
-  body?: SbBlokData[]
+  body?: StoryblokBlockData[]
 }
-interface Props {
-  blok: SbBlokData & Page
-}
-const { blok } = Astro.props
+type Props = StoryblokBlockComponentProps<Page>
+const { block, editable } = Astro.props
 ---
 
-<main {...storyblokEditable(blok)}>
-  {
-    blok.body?.map((blok) => {
-      return <StoryblokComponent blok={blok} />
-    })
-  }
-</main>
+<div {...editable}>
+  {block.body?.map((child) => (
+    <StoryblokBlock block={child} />
+  ))}
+</div>

@@ -1,26 +1,26 @@
 ---
-import {
-  storyblokEditable,
-  type SbBlokData,
-  renderRichText
+import type {
+  StoryblokBlockComponentProps,
+  StoryblokBlockData
 } from '@storyblok/astro'
 import type { StoryblokRichTextNode } from '@storyblok/richtext'
+import { StoryblokRichText } from '../storyblok'
+
 interface Article {
   title: string
   date: string
-  teaser: SbBlokData
+  teaser: StoryblokBlockData
   content: StoryblokRichTextNode
 }
-const { blok } = Astro.props as { blok: SbBlokData & Article }
+type Props = StoryblokBlockComponentProps<Article>
+const { block, editable } = Astro.props
 ---
 
-<article {...storyblokEditable(blok)}>
+<article {...editable}>
   <div>
-    <h1>
-      {blok.title}
-    </h1>
-    <span class="publish-time">{blok.date}</span>
-    <div set:html={renderRichText(blok.content)} />
+    <h1>{block.title}</h1>
+    <span class="publish-time">{block.date}</span>
+    <StoryblokRichText document={block.content} />
   </div>
 </article>
 <style>

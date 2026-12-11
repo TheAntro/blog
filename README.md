@@ -10,7 +10,7 @@ The blog site uses Astro as a framework. Refer to [Astro documentation](https://
 
 [Prettier](https://prettier.io/) is used for code formatting purposes.
 
-Package manager for this project is [npm](https://www.npmjs.com/). [Volta](https://volta.sh/) is used to manage node and npm versions.
+Package manager for this project is [npm](https://www.npmjs.com/). Node version is managed with [nvm](https://github.com/nvm-sh/nvm) — run `nvm use` in the project root to pick up the version from `.nvmrc`.
 
 ## Deployment with nginx
 
