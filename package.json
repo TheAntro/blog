@@ -30,7 +30,7 @@
     "@fontsource-variable/outfit": "^5.0.8",
     "@storyblok/api-client": "^1.0.0",
     "@storyblok/astro": "^11.0.1",
-    "astro": "^5.13.10"
+    "astro": "^7.5.1"
   },
   "engines": {
     "node": ">=26.3.0"
@@ -38,7 +38,7 @@
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "^8.44.1",
     "@typescript-eslint/parser": "^8.44.1",
-    "@vitejs/plugin-basic-ssl": "^1.1.0",
+    "@vitejs/plugin-basic-ssl": "^2.3.0",
     "eslint": "^9.36.0",
     "eslint-plugin-astro": "^1.3.1",
     "prettier": "^3.6.2",
