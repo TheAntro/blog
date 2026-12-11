@@ -1,12 +1,19 @@
 name: Build and publish blog
+
 on:
   push:
-    tags:
-      - 'publish**'
+    branches: [main]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [storyblok-publish]
 
 permissions:
   id-token: write
   contents: read
+
+concurrency:
+  group: build-and-publish
+  cancel-in-progress: true
 
 jobs:
   build-and-publish:
@@ -15,6 +22,13 @@ jobs:
     env:
       STORYBLOK_TOKEN: ${{ secrets.STORYBLOK_TOKEN }}
     steps:
+      - name: 'Deployment info'
+        if: github.event_name == 'repository_dispatch'
+        env:
+          STORY_ACTION: ${{ github.event.client_payload.action }}
+          STORY_SLUG: ${{ github.event.client_payload.full_slug }}
+        run: echo "Deploy triggered by Storyblok action '$STORY_ACTION' on story '$STORY_SLUG'"
+
       - name: 'Checkout'
         uses: actions/checkout@v4
 
@@ -23,9 +37,20 @@ jobs:
         with:
           node-version-file: '.nvmrc'
           cache: 'npm'
+          cache-dependency-path: |
+            package-lock.json
+            api/package-lock.json
 
       - name: 'Install dependencies'
         run: npm ci
+
+      - name: 'Install API dependencies'
+        run: npm ci
+        working-directory: api
+
+      - name: 'Build API'
+        run: npm run build
+        working-directory: api
 
       - name: 'Build website'
         run: npm run build
@@ -44,4 +69,6 @@ jobs:
           repo_token: ${{ secrets.GITHUB_TOKEN }}
           action: 'upload'
           skip_app_build: true
+          skip_api_build: true
           app_location: './dist'
+          api_location: './api'
